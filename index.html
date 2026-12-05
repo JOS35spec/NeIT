@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NeIT</title>
+
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="icon" type="image/png" href="logo-2067396_1280.png">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="encabezado">
+
+        <div class="identidad">
+
+            <img
+                src="logo-2067396_1280.png"
+                alt="NeIT"
+                class="logo-imagen"
+                onerror="this.style.display='none'; document.getElementById('logo-texto').style.display='block';"
+            >
+
+            <h1 id="logo-texto" style="display:none;">
+                NeIT
+            </h1>
+
+            <p>Todo lo que buscas, en un solo lugar.</p>
+
+        </div>
+
+
+        <div class="barra-superior">
+
+            <div class="buscador">
+
+                <input
+                    type="search"
+                    id="busqueda"
+                    placeholder="Buscar productos o servicios..."
+                    oninput="buscar()"
+                >
+
+                <button onclick="buscar()" title="Buscar">
+                    🔍
+                </button>
+
+            </div>
+
+
+            <div class="opciones-usuario">
+
+                <button
+                    class="icono-opcion"
+                    onclick="mostrar('perfil')"
+                    title="Mi perfil">
+
+                    <span class="avatar">👤</span>
+                    <small>Perfil</small>
+
+                </button>
+
+
+                <button
+                    class="icono-opcion"
+                    onclick="mostrar('carrito')"
+                    title="Mi carrito">
+
+                    <span class="icono-con-contador">
+                        🛒
+                        <span id="contador-carrito" class="contador">0</span>
+                    </span>
+
+                    <small>Carrito</small>
+
+                </button>
+
+
+                <button
+                    class="icono-opcion"
+                    onclick="mostrar('vender')"
+                    title="Vender">
+
+                    <span>💵</span>
+                    <small>Vender</small>
+
+                </button>
+
+
+                <button
+                    class="icono-opcion"
+                    onclick="mostrar('favoritos')"
+                    title="Mis favoritos">
+
+                    <span class="icono-con-contador">
+                        ♡
+                        <span id="contador-favoritos" class="contador">0</span>
+                    </span>
+
+                    <small>Favoritos</small>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido">
+
+
+        <!-- INICIO -->
+        <section id="inicio" class="apartado activo">
+
+            <div class="bienvenida">
+
+                <div class="bienvenida-texto">
+
+                    <span class="etiqueta">BIENVENIDO A NeIT</span>
+
+                    <h2>Descubre, compra y vende.</h2>
+
+                    <p>
+                        Encuentra productos y servicios en un solo lugar.
+                        Explora nuevas opciones y conecta con vendedores.
+                    </p>
+
+                    <button
+                        class="boton-principal"
+                        onclick="mostrar('catalogo')">
+
+                        Explorar catálogo
+
+                    </button>
+
+                </div>
+
+                <div class="bienvenida-decoracion">
+                    <span>✦</span>
+                    <span>◇</span>
+                    <span>✧</span>
+                </div>
+
+            </div>
+
+
+            <div class="beneficios">
+
+                <article class="beneficio">
+                    <span>📦</span>
+                    <h3>Productos</h3>
+                    <p>Encuentra diferentes artículos.</p>
+                </article>
+
+                <article class="beneficio">
+                    <span>🛠️</span>
+                    <h3>Servicios</h3>
+                    <p>Conoce servicios disponibles.</p>
+                </article>
+
+                <article class="beneficio">
+                    <span>🏪</span>
+                    <h3>Emprendedores</h3>
+                    <p>Apoya negocios y vendedores.</p>
+                </article>
+
+            </div>
+
+
+            <h2 class="titulo-seccion">Publicaciones destacadas</h2>
+
+            <div
+                id="contenedor-productos"
+                class="publicaciones">
+            </div>
+
+        </section>
+
+
+
+        <!-- CATÁLOGO -->
+        <section id="catalogo" class="apartado">
+
+            <h2 class="titulo-seccion">Nuestro catálogo</h2>
+
+            <p class="descripcion-seccion">
+                Explora los productos y servicios disponibles.
+            </p>
+
+
+            <div class="filtros">
+
+                <button
+                    class="filtro activo"
+                    onclick="filtrarTipo('todos')">
+
+                    Todos
+
+                </button>
+
+                <button
+                    class="filtro"
+                    onclick="filtrarTipo('producto')">
+
+                    Productos
+
+                </button>
+
+                <button
+                    class="filtro"
+                    onclick="filtrarTipo('servicio')">
+
+                    Servicios
+
+                </button>
+
+            </div>
+
+
+            <div
+                id="contenedor-catalogo"
+                class="publicaciones">
+            </div>
+
+        </section>
+
+
+
+        <!-- FAVORITOS -->
+        <section id="favoritos" class="apartado">
+
+            <h2 class="titulo-seccion">Mis favoritos</h2>
+
+            <p class="descripcion-seccion">
+                Aquí encontrarás las publicaciones que guardaste.
+            </p>
+
+            <div
+                id="contenedor-favoritos"
+                class="publicaciones">
+            </div>
+
+        </section>
+
+
+
+        <!-- CARRITO -->
+        <section id="carrito" class="apartado">
+
+            <h2 class="titulo-seccion">Mi carrito</h2>
+
+            <p class="descripcion-seccion">
+                Revisa los productos que deseas comprar.
+            </p>
+
+            <div id="contenedor-carrito"></div>
+
+        </section>
+
+
+
+        <!-- VENDER -->
+        <section id="vender" class="apartado">
+
+            <h2 class="titulo-seccion">Publica en NeIT</h2>
+
+            <p class="descripcion-seccion">
+                Ofrece tus productos y servicios a nuevos clientes.
+            </p>
+
+
+            <div class="opciones-publicacion">
+
+                <button
+                    class="boton-principal"
+                    onclick="mostrarFormulario('producto')">
+
+                    📦 Publicar producto
+
+                </button>
+
+                <button
+                    class="boton-principal"
+                    onclick="mostrarFormulario('servicio')">
+
+                    🛠️ Publicar servicio
+
+                </button>
+
+            </div>
+
+
+            <div id="formulario-publicacion"></div>
+
+        </section>
+
+
+
+        <!-- PERFIL -->
+        <section id="perfil" class="apartado">
+
+            <h2 class="titulo-seccion">Mi perfil</h2>
+
+
+            <div class="tarjeta-perfil">
+
+                <div class="avatar-grande">👤</div>
+
+                <h3>Usuario de NeIT</h3>
+
+                <p>Bienvenido a tu espacio personal.</p>
+
+            </div>
+
+
+            <div class="seccion-perfil">
+
+                <h2>🛍️ Mis compras</h2>
+
+                <p class="descripcion-seccion">
+                    Aquí encontrarás los productos que has comprado.
+                </p>
+
+                <div
+                    id="contenedor-compras"
+                    class="publicaciones">
+                </div>
+
+            </div>
+
+
+            <div class="seccion-perfil">
+
+                <h2>📅 Mis citas pendientes</h2>
+
+                <p class="descripcion-seccion">
+                    Consulta los servicios que has agendado.
+                </p>
+
+                <div
+                    id="contenedor-citas"
+                    class="publicaciones">
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- NOSOTROS -->
+        <section id="nosotros" class="apartado">
+
+            <h2 class="titulo-seccion">Sobre NeIT</h2>
+
+            <div class="tarjeta-nosotros">
+
+                <h3>¿Quiénes somos?</h3>
+
+                <p>
+                    Neit es una plataforma digital y red social moderna diseñada para conectar a negocios de todos los tamaños con nuevos clientes y talento. Transformamos la manera en que las empresas promocionan sus productos, servicios y operaciones diarias, ofreciendo un espacio seguro, accesible y eficaz donde comprar, vender y dar a conocer una marca se vuelve parte de la vida cotidiana.
+                </p>
+
+
+                <h3>Nuestra misión</h3>
+
+                <p>
+                    La Razon De Ser De Nuestra Empresa/Proyecto Es Fomentar Una Nueva Alternativa Modernizada Para Poder Hacer Publicidad De Negocios Pequeños, Medianos Y Grandes, Donde Sea Mas Accesible Visualizar Sus Producciones Y Sus Operaciones Para Generar Mas Personal Y Clientes Interesados En Usar La Aplicación O Pagina Web Y Poder Consumir A Base De Eso
+                </p>
+
+
+                <h3>Nuestra visión</h3>
+
+                <p>
+                    La Razon De Ser De Nuestra Empresa/Proyecto Es Fomentar Una Nueva Alternativa Modernizada Para Poder Hacer Publicidad De Negocios Pequeños, Medianos Y Grandes, Donde Sea Mas Accesible Visualizar Sus Producciones Y Sus Operaciones Para Generar Mas Personal Y Clientes Interesados En Usar La Aplicación O Pagina Web Y Poder Consumir A Base De Eso
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- DETALLE INDIVIDUAL DE PUBLICACIÓN -->
+        <section id="detalle-publicacion" class="apartado">
+            <button class="boton-secundario boton-regresar" onclick="regresarCatalogo()">← Regresar</button>
+            <div id="contenido-detalle"></div>
+        </section>
+
+    </main>
+
+
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR -->
+    <nav class="navegacion-inferior">
+
+        <button
+            onclick="mostrar('inicio')"
+            class="nav-opcion">
+
+            <span>⌂</span>
+            <small>Inicio</small>
+
+        </button>
+
+
+        <button
+            onclick="mostrar('catalogo')"
+            class="nav-opcion">
+
+            <span>▦</span>
+            <small>Catálogo</small>
+
+        </button>
+
+
+        <button
+            onclick="mostrar('nosotros')"
+            class="nav-opcion">
+
+            <span>ⓘ</span>
+            <small>Nosotros</small>
+
+        </button>
+
+    </nav>
+
+
+
+    <!-- MODAL PARA AGENDAR CITAS -->
+    <div id="modal-cita" class="modal">
+
+        <div class="contenido-modal">
+
+            <button
+                class="cerrar-modal"
+                onclick="cerrarCita()">
+
+                ×
+
+            </button>
+
+            <h2>Agendar una cita</h2>
+
+            <p id="nombre-servicio-cita"></p>
+
+
+            <label for="fecha-cita">
+                Selecciona una fecha
+            </label>
+
+            <input
+                type="date"
+                id="fecha-cita"
+                onchange="mostrarHorarios()"
+            >
+
+
+            <label for="hora-cita">
+                Selecciona un horario
+            </label>
+
+            <select id="hora-cita">
+
+                <option value="">
+                    Primero selecciona una fecha
+                </option>
+
+            </select>
+
+
+            <button
+                class="boton-principal"
+                onclick="confirmarCita()">
+
+                Confirmar cita
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+
+    <!-- MODAL DE PAGO MEJORADO -->
+    <div id="modal-pago" class="modal">
+        <div class="contenido-modal contenido-modal-pago">
+            <button class="cerrar-modal" onclick="cerrarPago()" aria-label="Cerrar">×</button>
+            <span class="planes-etiqueta">NeIT · CHECKOUT</span>
+            <h2>Finalizar compra</h2>
+            <div class="pasos-pago"><span class="paso-activo">1. Resumen</span><i></i><span class="paso-activo">2. Pago</span><i></i><span>3. Confirmación</span></div>
+            <div class="checkout-grid">
+                <section class="checkout-principal">
+                    <div class="bloque-checkout">
+                        <h3>Resumen de tu pedido</h3>
+                        <p id="detalle-pago" class="subtitulo-checkout">Selecciona cómo deseas pagar.</p>
+                        <div id="resumen-pago-items" class="resumen-pago-items"></div>
+                        <div class="total-pago-fila"><span>Total a pagar</span><strong id="total-pago" class="total-pago-modal"></strong></div>
+                    </div>
+                    <div class="bloque-checkout">
+                        <h3>Elige tu forma de pago</h3>
+                        <p class="subtitulo-checkout">Selecciona una opción para consultar sus instrucciones.</p>
+                        <input type="hidden" id="metodo-pago" value="">
+                        <div class="metodos-pago-grid">
+                            <button type="button" class="opcion-metodo-pago" onclick="seleccionarMetodoPago(this,'Sucursal NeIT')"><span class="icono-metodo">🏬</span><span><strong>Sucursal NeIT</strong><small>Paga presencialmente</small></span><b>›</b></button>
+                            <button type="button" class="opcion-metodo-pago" onclick="seleccionarMetodoPago(this,'OXXO')"><span class="icono-metodo">🏪</span><span><strong>OXXO</strong><small>Pago en efectivo</small></span><b>›</b></button>
+                            <button type="button" class="opcion-metodo-pago" onclick="seleccionarMetodoPago(this,'Walmart')"><span class="icono-metodo">🛒</span><span><strong>Walmart</strong><small>Pago en cajas</small></span><b>›</b></button>
+                            <button type="button" class="opcion-metodo-pago" onclick="seleccionarMetodoPago(this,'Soriana')"><span class="icono-metodo">🛍️</span><span><strong>Soriana</strong><small>Pago en efectivo</small></span><b>›</b></button>
+                            <button type="button" class="opcion-metodo-pago" onclick="seleccionarMetodoPago(this,'Farmacias Guadalajara')"><span class="icono-metodo">💊</span><span><strong>Farmacias Guadalajara</strong><small>Pago en caja</small></span><b>›</b></button>
+                            <button type="button" class="opcion-metodo-pago" onclick="seleccionarMetodoPago(this,'Tarjeta de crédito o débito')"><span class="icono-metodo">💳</span><span><strong>Tarjeta</strong><small>Crédito o débito</small></span><b>›</b></button>
+                        </div>
+                        <div id="informacion-metodo-pago" class="informacion-metodo-pago"><p>Selecciona una forma de pago para ver cómo funcionaría el proceso.</p></div>
+                    </div>
+                </section>
+                <aside class="resumen-seguridad-pago">
+                    <div class="sello-seguridad">🔒</div>
+                    <h3>Compra protegida</h3>
+                    <p>Tu selección se registrará únicamente como una operación de demostración.</p>
+                    <ul><li>Sin cobros reales</li><li>Sin datos bancarios</li><li>Sin referencias válidas de tienda</li></ul>
+                </aside>
+            </div>
+            <p id="aviso-pago" class="aviso-pago">Esta pantalla es una demostración; no procesa pagos reales.</p>
+            <button id="boton-confirmar-pago" class="boton-principal boton-confirmar-pago" onclick="confirmarPago()" disabled>Confirmar en modo demostración</button>
+        </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pie-pagina">
+
+        <p>© 2026 NeIT</p>
+
+        <p>Conectando compradores y vendedores.</p>
+
+    </footer>
+
+
+
+    <!-- ARCHIVOS JAVASCRIPT -->
+    <script src="productos.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>
